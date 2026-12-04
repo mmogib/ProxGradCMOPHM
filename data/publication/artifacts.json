@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "cairo_version": "1.18.6",
+  "artifacts": {
+    "F1_profiles.pdf": {"paper": "Figure 1", "creation_date": "2026-11-27T09:30:42+03:00", "sha256": "90564d49cdee1641f6261a97dc7b894c1d2ae04581afc9e6da7ccfbab771f811"},
+    "F2_variant_profiles.pdf": {"paper": "Figure 2", "creation_date": "2026-11-27T09:30:45+03:00", "sha256": "4c9258ae818e6356e9e880be5b7ec362e63b5b80f2e9a9b793d8f6466f511151"},
+    "F3_rates.pdf": {"paper": "Figure 3", "creation_date": "2026-11-27T09:30:51+03:00", "sha256": "b224b84a002c1ed85224c6b40cad487f75083817343f0701ca65ead3385da1c2"},
+    "F4_paths.pdf": {"paper": "Figure 4", "creation_date": "2026-11-27T09:58:21+03:00", "sha256": "f36819bd94da0f66740f039a3b65b740d8624535f428e80cb13023b1aeea38be"},
+    "F5_fronts.pdf": {"paper": "Figure 5", "creation_date": "2026-11-27T09:30:55+03:00", "sha256": "c5aaa15619a7f4d7fd03a974ac7aee5a3762d0b9b4c272c07ec398ac95664b39"},
+    "T2_success.tex": {"paper": "Table 3", "sha256": "110b9ef589c8a07996fd952a5578a537deef0b7667a4c6bfb788c9fd84918653"},
+    "T3_savings.tex": {"paper": "Table 4", "sha256": "0270331462f168d40ca21e49b607f1910ba9d9b3611cb4566c8ddf74296af1e6"},
+    "T4_initialization.tex": {"paper": "Table 5", "sha256": "cfffb85d6f582cb4045d67a8879f083ebefe52578205ff0dbe7b3c21841357b6"},
+    "T5_fronts.tex": {"paper": "Table 6", "sha256": "d7766e72f4aad8dc927317c60177e0bcd9169452a66b85af3396dc75e6952c1c"}
+  }
+}

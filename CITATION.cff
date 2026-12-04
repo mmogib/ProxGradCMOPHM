@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying paper when using this software or its data."
+type: software
+title: ProxGradCMOPHM
+version: 1.0.0-rc.2
+license: MIT
+repository-code: "https://github.com/mmogib/ProxGradCMOPHM"
+url: "https://github.com/mmogib/ProxGradCMOPHM/releases/tag/v1.0.0-rc.2"
+authors:
+  - family-names: Uddin
+    given-names: M.
+  - family-names: Alshahrani
+    given-names: M.
+  - family-names: Ansari
+    given-names: Q. H.
+  - family-names: Ferreira
+    given-names: O. P.
+preferred-citation:
+  type: unpublished
+  title: "A proximal-gradient method with an explicit line search for composite multiobjective optimization on Hadamard manifolds"
+  year: 2026
+  authors:
+    - family-names: Uddin
+      given-names: M.
+    - family-names: Alshahrani
+      given-names: M.
+    - family-names: Ansari
+      given-names: Q. H.
+    - family-names: Ferreira
+      given-names: O. P.
