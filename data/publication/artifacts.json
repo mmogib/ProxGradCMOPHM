@@ -7,9 +7,9 @@
     "F3_rates.pdf": {"paper": "Figure 3", "creation_date": "2026-11-27T09:30:51+03:00", "sha256": "b224b84a002c1ed85224c6b40cad487f75083817343f0701ca65ead3385da1c2"},
     "F4_paths.pdf": {"paper": "Figure 4", "creation_date": "2026-11-27T09:58:21+03:00", "sha256": "f36819bd94da0f66740f039a3b65b740d8624535f428e80cb13023b1aeea38be"},
     "F5_fronts.pdf": {"paper": "Figure 5", "creation_date": "2026-11-27T09:30:55+03:00", "sha256": "c5aaa15619a7f4d7fd03a974ac7aee5a3762d0b9b4c272c07ec398ac95664b39"},
-    "T2_success.tex": {"paper": "Table 3", "sha256": "110b9ef589c8a07996fd952a5578a537deef0b7667a4c6bfb788c9fd84918653"},
-    "T3_savings.tex": {"paper": "Table 4", "sha256": "0270331462f168d40ca21e49b607f1910ba9d9b3611cb4566c8ddf74296af1e6"},
+    "T2_success.tex": {"paper": "Table 3", "sha256": "28491794f8c4f49331ed6f46ceffba20c050dc5828cd9e0a9e914728b17453c5"},
+    "T3_savings.tex": {"paper": "Table 4", "sha256": "3c07e5532215b628a1cb7942ccbc355e1957b2cf19cab839c6ed9be00d6415dd"},
     "T4_initialization.tex": {"paper": "Table 5", "sha256": "cfffb85d6f582cb4045d67a8879f083ebefe52578205ff0dbe7b3c21841357b6"},
-    "T5_fronts.tex": {"paper": "Table 6", "sha256": "d7766e72f4aad8dc927317c60177e0bcd9169452a66b85af3396dc75e6952c1c"}
+    "T5_fronts.tex": {"paper": "Table 6", "sha256": "09a08f64d8b3787310d038eef425ce34d639d43a4c357788117f8f1a0099d1c2"}
   }
 }

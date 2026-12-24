@@ -26,10 +26,10 @@ These shell commands download the four assets over public HTTPS with `curl`; no 
 
 ```sh
 mkdir -p results
-curl -fL -o results/numerics.sqlite https://github.com/mmogib/ProxGradCMOPHM/releases/download/v1.0.0-rc.2/numerics.sqlite
-curl -fL -o results/front.json https://github.com/mmogib/ProxGradCMOPHM/releases/download/v1.0.0-rc.2/front.json
-curl -fL -o results/sd_front.sqlite https://github.com/mmogib/ProxGradCMOPHM/releases/download/v1.0.0-rc.2/sd_front.sqlite
-curl -fL -o results/SHA256SUMS https://github.com/mmogib/ProxGradCMOPHM/releases/download/v1.0.0-rc.2/SHA256SUMS
+curl -fL -o results/numerics.sqlite https://github.com/mmogib/ProxGradCMOPHM/releases/download/v1.0.0-rc.3/numerics.sqlite
+curl -fL -o results/front.json https://github.com/mmogib/ProxGradCMOPHM/releases/download/v1.0.0-rc.3/front.json
+curl -fL -o results/sd_front.sqlite https://github.com/mmogib/ProxGradCMOPHM/releases/download/v1.0.0-rc.3/sd_front.sqlite
+curl -fL -o results/SHA256SUMS https://github.com/mmogib/ProxGradCMOPHM/releases/download/v1.0.0-rc.3/SHA256SUMS
 julia --threads=1 --project=. scripts/check_assets.jl --directory=results
 mkdir -p results/reference/sd
 cp results/sd_front.sqlite results/reference/sd/sd_front.sqlite
@@ -42,7 +42,7 @@ julia --threads=1 --project=. scripts/check_assets.jl --directory=results
 If you already use the [GitHub CLI](https://cli.github.com/), you can replace the four curl commands with:
 
 ```sh
-gh release download v1.0.0-rc.2 --repo mmogib/ProxGradCMOPHM --dir results --pattern numerics.sqlite --pattern front.json --pattern sd_front.sqlite --pattern SHA256SUMS
+gh release download v1.0.0-rc.3 --repo mmogib/ProxGradCMOPHM --dir results --pattern numerics.sqlite --pattern front.json --pattern sd_front.sqlite --pattern SHA256SUMS
 ```
 
 The database contains the saved numerical observations. The SD cache contains 3,359 independently checked certificates and 2,806 front points. The reference command verifies and reuses a **copy** of the cache and writes the regenerated front under `results/reference/sd/`. The reporter reads **`results/reference/sd/front.json`**. The downloaded `results/front.json`, database and cache remain untouched, so the final asset checksum check still passes. Reporting reads the database without modifying it. Outputs go to `results/paper`; `check_outputs.jl` compares all nine files with the paper's SHA-256 values in `data/publication/artifacts.json`.
@@ -116,7 +116,7 @@ WHERE i.problem <> 'P4'
 GROUP BY i.problem, i.block, t.setting_key, t.initialization, r.status;
 ```
 
-Table 3 and Figures 1–2 use standard initialization `G0` and the paper's method/instance eligibility, excluding the separate scalarization and two-minimizer examples. Table 4 pairs the explicit, full-objective and re-solve setting keys and reads the work/timing columns. Table 5 compares `G0`/`G1`/`G2` for fixed/spectral (N0)/(N3) on matching input/start pairs. Figure 3 joins `traces` to Problem 2 main/C¹ runs; Figure 4 uses `paths`. Table 6 and Figure 5 use successful Problem 1 `fds`/`sd` endpoints in `final_f_json`, with scalarizations identified by `settings.method='scalarization'`. Exact cohort selection and weighting are defined by `paper_data` and the report functions in `analysis/paper_report.jl`; the SQL above only selects solver versions.
+Table 3 and Figures 1–2 use standard initialization `G0` and the paper's method/instance eligibility, excluding the separate scalarization and two-minimizer examples. Table 4 pairs the explicit method with Composite acceptance and Re-solve and reads the work/timing columns. Table 5 compares `G0`/`G1`/`G2` for fixed/spectral (N0)/(N3) on matching input/start pairs. Figure 3 joins `traces` to Problem 2 main/C¹ runs; Figure 4 uses `paths`. Table 6 and Figure 5 use successful Problem 1 `fds`/`sd` endpoints in `final_f_json`, with scalarizations identified by `settings.method='scalarization'`. Exact cohort selection and weighting are defined by `paper_data` and the report functions in `analysis/paper_report.jl`; the SQL above only selects solver versions.
 
 ## Outputs and code names
 
@@ -137,7 +137,7 @@ The stored setting keys map to the method labels in the paper's Table 2 as follo
 | Stored key | Paper label |
 |---|---|
 | `explicit_n*_fixed`, `explicit_n*_spectral` | Ours, with the stated control and β rule |
-| `objective_n3_*` | Full-objective acceptance |
+| `objective_n3_*` | Composite acceptance |
 | `parameter_*` | Re-solve |
 | `lipschitz` | Liu et al. |
 | `regularization` | Trust region |

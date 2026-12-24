@@ -75,7 +75,7 @@ function paper_failures(outcomes)
     result
 end
 
-"""Full-objective N3 / Algorithm 1 N3 on the reported P2 support-function starts.
+"""Composite acceptance N3 / Algorithm 1 N3 on the reported P2 support-function starts.
 
 Both beta rules use the complete robust G0 catalog. Paired cost summaries retain
 the existing exclusions, while each method's successes, failure statuses and

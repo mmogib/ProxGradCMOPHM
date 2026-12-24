@@ -175,7 +175,7 @@ if isdefined(NumericsResults,:write_paper)
                 @test last(report["rates"][1]["k"])==23
                 @test report["figures"]["F4"]["path_legend_labels"]==[raw"First direction $v^-$",raw"First direction $v^+$"]
                 @test report["figures"]["F5"]["reference_points"]==3
-                @test occursin("Full-objective acceptance",read(joinpath(output,"T3_savings.tex"),String))
+                @test occursin("Composite acceptance",read(joinpath(output,"T3_savings.tex"),String))
                 @test occursin(raw"\multicolumn{2}{c}{Time}",read(joinpath(output,"T3_savings.tex"),String))
                 first_bytes=Dict(name=>read(joinpath(output,name)) for name in expected)
                 for (name,time) in zip(expected[1:5],("093042","093045","093051","095821","093055"))

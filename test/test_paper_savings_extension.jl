@@ -55,7 +55,7 @@ using .NumericsResults
             split(replace(only(matches),r"\s*\\\\\s*$"=>"")," & ")
         end
 
-        @test occursin(raw"\multicolumn{6}{c}{Full-objective acceptance, (N3)}",tex)
+        @test occursin(raw"\multicolumn{6}{c}{Composite acceptance, (N3)}",tex)
         @test occursin(raw"\multicolumn{4}{c}{Re-solve, (N0)}",tex)
         @test occursin(raw"\cmidrule(lr){2-7}\cmidrule(l){8-11}",tex)
         @test occursin(raw"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(l){10-11}",tex)

@@ -102,7 +102,7 @@ function _paper_savings_table(io,items,mechanisms;
     emit_row(cells)=println(io,join(cells," & "),' ','\\','\\')
     println(io,raw"\begin{tabular}{@{}l*{10}{r}@{}}")
     println(io,raw"\toprule")
-    emit_row(["",raw"\multicolumn{6}{c}{Full-objective acceptance, (N3)}",
+    emit_row(["",raw"\multicolumn{6}{c}{Composite acceptance, (N3)}",
         raw"\multicolumn{4}{c}{Re-solve, (N0)}"])
     println(io,raw"\cmidrule(lr){2-7}\cmidrule(l){8-11}")
     emit_row(["",raw"\multicolumn{2}{c}{$g$ evaluations}",

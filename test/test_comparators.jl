@@ -62,7 +62,7 @@ end
     @test ledger.counts[:smooth_gradient_reuses]==2
 end
 
-@testset "Full-objective R permits negative canonical c" begin
+@testset "Composite acceptance permits negative canonical c" begin
     # A known scalar ablation witness, embedded in the common product model.
     p=comparator_fixture(rho=7.0,lambda=1.0,center=4//7)
     x=ProductPoint(zeros(2),[1.0,0.0])

@@ -4,7 +4,7 @@ const PP=NumericsResults
 @testset "Report labels describe paper methods rather than internal identifiers" begin
     @test PP.PAPER_LABELS["explicit_n3_fixed"]=="Algorithm 1, (N3), β=1"
     @test PP.PAPER_LABELS["explicit_n3_spectral"]=="Algorithm 1, (N3), spectral"
-    @test PP.PAPER_LABELS["objective_n3_fixed"]=="Full-objective acceptance, (N3), β=1"
+    @test PP.PAPER_LABELS["objective_n3_fixed"]=="Composite acceptance, (N3), β=1"
     @test PP.PAPER_LABELS["parameter_spectral"]=="Re-solve, spectral"
     @test isdefined(PP,:paper_group_label)
     if isdefined(PP,:paper_group_label)

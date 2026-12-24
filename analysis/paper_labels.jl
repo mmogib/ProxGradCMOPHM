@@ -4,7 +4,7 @@ const PAPER_LABELS = let labels=Dict{String,String}()
     end
     for rule in ("fixed","spectral")
         suffix=rule=="fixed" ? "β=1" : "spectral"
-        labels["objective_n3_$rule"]="Full-objective acceptance, (N3), $suffix"
+        labels["objective_n3_$rule"]="Composite acceptance, (N3), $suffix"
         labels["parameter_$rule"]="Re-solve, $suffix"
     end
     merge!(labels,Dict("lipschitz"=>"Liu et al.","regularization"=>"Trust region",
