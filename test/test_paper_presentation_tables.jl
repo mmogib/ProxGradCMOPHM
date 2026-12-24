@@ -29,7 +29,7 @@ using .NumericsResults
             @test !inside
         end
 
-        @testset "Table 4 savings select the exact N3 and N0 pairs" begin
+        @testset "Table 3 savings select the exact N3 and N0 pairs" begin
             ratios=Dict{String,Any}[];mechanisms=Dict{String,Any}[]
             for (i,group) in enumerate(NR.PAPER_GROUPS), rule in ("fixed","spectral")
                 spectral=rule=="spectral"
@@ -71,7 +71,7 @@ using .NumericsResults
             @test occursin("4 (local) & -- & -- & -- & -- & -- & -- & -- & -- & -- & --",partial)
         end
 
-        @testset "Table 5 initialization uses the pooled study only" begin
+        @testset "Supplementary Material Table S2 initialization uses the pooled study only" begin
             rows=Dict{String,Any}[]
             successes=((915,913,903),(888,885,886),(943,914,922),(959,912,955))
             costs=((2.16,1.23,2.21,1.22),(1.99,1.08,2.04,1.06),

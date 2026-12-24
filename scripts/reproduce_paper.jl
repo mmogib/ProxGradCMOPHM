@@ -1,4 +1,5 @@
-# Figures 1–5 and Tables 3–6 from the released numerical observations.
+# Paper Figures 1–2 and Tables 2–3; Supplementary Material Figures S1–S3 and
+# Tables S2–S3 from the released numerical observations.
 include(joinpath(@__DIR__,"..","analysis","NumericsResults.jl"))
 using .NumericsResults
 

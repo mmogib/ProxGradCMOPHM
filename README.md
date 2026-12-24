@@ -2,7 +2,7 @@
 
 Julia code and numerical observations for **A proximal-gradient method with an explicit line search for composite multiobjective optimization on Hadamard manifolds**, by M. Uddin, M. Alshahrani, Q. H. Ansari and O. P. Ferreira (2026). Please cite this title and these authors; machine-readable paper and software citations are in [CITATION.cff](CITATION.cff).
 
-This repository implements the paper's Problems 1–4, comparison methods, trial-step initializations, certified SD reference front, and Figures 1–5 and Tables 3–6. The code and release assets can be downloaded without a GitHub account.
+This repository implements the paper's Problems 1–4, comparison methods, trial-step initializations, and certified SD reference front. It produces Figures 1–2 and Tables 2–3 of the paper, and Figures S1–S3 and Tables S2–S3 of the Supplementary Material. The code and release assets can be downloaded without a GitHub account.
 
 ## Install and test
 
@@ -45,7 +45,7 @@ If you already use the [GitHub CLI](https://cli.github.com/), you can replace th
 gh release download v1.0.0-rc.3 --repo mmogib/ProxGradCMOPHM --dir results --pattern numerics.sqlite --pattern front.json --pattern sd_front.sqlite --pattern SHA256SUMS
 ```
 
-The database contains the saved numerical observations. The SD cache contains 3,359 independently checked certificates and 2,806 front points. The reference command verifies and reuses a **copy** of the cache and writes the regenerated front under `results/reference/sd/`. The reporter reads **`results/reference/sd/front.json`**. The downloaded `results/front.json`, database and cache remain untouched, so the final asset checksum check still passes. Reporting reads the database without modifying it. Outputs go to `results/paper`; `check_outputs.jl` compares all nine files with the paper's SHA-256 values in `data/publication/artifacts.json`.
+The database contains the saved numerical observations. The SD cache contains 3,359 independently checked certificates and 2,806 front points. The reference command verifies and reuses a **copy** of the cache and writes the regenerated front under `results/reference/sd/`. The reporter reads **`results/reference/sd/front.json`**. The downloaded `results/front.json`, database and cache remain untouched, so the final asset checksum check still passes. Reporting reads the database without modifying it. Outputs go to `results/paper`; `check_outputs.jl` compares all nine files with the SHA-256 values for the paper and Supplementary Material in `data/publication/artifacts.json`.
 
 Allow about a minute for reporting after compilation: the saved report invocation took 34 seconds on the paper's hardware. Verifying the released certificates took 21 seconds in a read-only test; initial compilation adds time.
 
@@ -57,7 +57,7 @@ For example, run Problem 3 into a new database:
 julia --threads=1 --project=. scripts/run_problem3.jl --database=results/problem3.sqlite
 ```
 
-The saved Problem 3 runs, including the two initial-direction paths for Figure 4, total **3.59 hours** of measured solver and assessment time. Replace `3` with `1`, `2` or `4` for another problem. Each driver resumes by skipping committed terminal outcomes. Problem 2 also retains its resumable measurement database alongside the compact database; retain both files when resuming it.
+The saved Problem 3 runs, including the two initial-direction paths for Figure 2, total **3.59 hours** of measured solver and assessment time. Replace `3` with `1`, `2` or `4` for another problem. Each driver resumes by skipping committed terminal outcomes. Problem 2 also retains its resumable measurement database alongside the compact database; retain both files when resuming it.
 
 ## Rerun everything
 
@@ -80,7 +80,7 @@ The paper used an Intel Core i9-9900K (3.6 GHz), 32 GB RAM and Windows 11, with 
 | Problem 1 | 6,905 | 14.22 h |
 | Problem 2, standard initialization | 23,820 | 120.05 h |
 | Problem 2, the other trial-step initializations | 7,680 | 32.23 h |
-| Problem 3, including Figure 4 paths | 4,598 | 3.59 h |
+| Problem 3, including Figure 2 paths | 4,598 | 3.59 h |
 | Problem 4, SQP-GS | 1,920 | 13.26 h |
 | Total | 44,923 | **183.35 h (7.64 days)** |
 
@@ -90,7 +90,7 @@ The released compact database is about 629 MiB. A full Problem 2 rerun also stor
 
 ## Working with the database
 
-Open `results/numerics.sqlite` read-only. It contains 46,843 stored runs; the reporter selects 44,923, including the eight Problem 3 paths used in Figure 4. The other **1,920 runs are earlier Problem 4 local-solver observations** retained in the asset. Their setting keys lack `__spd_sqpgs_v1`; the paper's 1,920 SQP-GS runs have that suffix. The reporter uses only the SQP-GS set for Problem 4.
+Open `results/numerics.sqlite` read-only. It contains 46,843 stored runs; the reporter selects 44,923, including the eight Problem 3 paths used in Figure 2. The other **1,920 runs are earlier Problem 4 local-solver observations** retained in the asset. Their setting keys lack `__spd_sqpgs_v1`; the paper's 1,920 SQP-GS runs have that suffix. The reporter uses only the SQP-GS set for Problem 4.
 
 | Table | Useful columns and purpose |
 |---|---|
@@ -98,8 +98,8 @@ Open `results/numerics.sqlite` read-only. It contains 46,843 stored runs; the re
 | `starts` | `start_id`, `instance_id`, `source_start_id`, `x0`; `source_start_id` is the start index local to an instance. |
 | `settings` | `setting_id`, `setting_key`, `method`, `control`, `beta_rule`, `initialization`, `selection_json`, `parameters_json`. |
 | `runs` | Join by `instance_id`, `start_id`, `setting_id`; select `status`, `iterations`, `model_solves`, `primary_seconds`, `inclusive_seconds`, `process_cpu_seconds`, `counters_json`, `times_json`, `caps_json`, `final_x_json`, `final_f_json`, `final_interval_json`. |
-| `traces` | `run_id`, `sequence`, `k`, `beta`, reference/native criticality and direction-norm bounds: Figure 3 histories. |
-| `paths` | `run_id`, `k`, `point_json`: Figure 4 paths for Problem 3 block `two_minimizer`. |
+| `traces` | `run_id`, `sequence`, `k`, `beta`, reference/native criticality and direction-norm bounds: histories for Figure S2 of the Supplementary Material. |
+| `paths` | `run_id`, `k`, `point_json`: Figure 2 paths for Problem 3 block `two_minimizer`. |
 | `local_results` | `run_id`, `measure`, `source`, `reason`, `box_activity_json`: Problem 4 local stopping evidence; its passing status is `local_threshold_met`. |
 | `sessions` | Session identifiers and software/hardware provenance. |
 | `spd_sqpgs_audits_v1` | Saved SQP-GS stopping-audit records, keyed by `run_id` and `seed_id`; details are in `payload_json`. |
@@ -116,23 +116,25 @@ WHERE i.problem <> 'P4'
 GROUP BY i.problem, i.block, t.setting_key, t.initialization, r.status;
 ```
 
-Table 3 and Figures 1–2 use standard initialization `G0` and the paper's method/instance eligibility, excluding the separate scalarization and two-minimizer examples. Table 4 pairs the explicit method with Composite acceptance and Re-solve and reads the work/timing columns. Table 5 compares `G0`/`G1`/`G2` for fixed/spectral (N0)/(N3) on matching input/start pairs. Figure 3 joins `traces` to Problem 2 main/C¹ runs; Figure 4 uses `paths`. Table 6 and Figure 5 use successful Problem 1 `fds`/`sd` endpoints in `final_f_json`, with scalarizations identified by `settings.method='scalarization'`. Exact cohort selection and weighting are defined by `paper_data` and the report functions in `analysis/paper_report.jl`; the SQL above only selects solver versions.
+Table 2 and Figure 1 of the paper, and Figure S1 of the Supplementary Material, use standard initialization `G0` and the paper's method/instance eligibility, excluding the separate scalarization and two-minimizer examples. Table 3 of the paper pairs the explicit method with Composite acceptance and Re-solve and reads the work/timing columns. Table S2 of the Supplementary Material compares `G0`/`G1`/`G2` for fixed/spectral (N0)/(N3) on matching input/start pairs. Figure S2 of the Supplementary Material joins `traces` to Problem 2 main/C¹ runs; Figure 2 of the paper uses `paths`. Table S3 and Figure S3 of the Supplementary Material use successful Problem 1 `fds`/`sd` endpoints in `final_f_json`, with scalarizations identified by `settings.method='scalarization'`. Exact cohort selection and weighting are defined by `paper_data` and the report functions in `analysis/paper_report.jl`; the SQL above only selects solver versions.
 
 ## Outputs and code names
 
-| Output in `results/paper` | Paper |
+| Output in `results/paper` | Location |
 |---|---|
-| `F1_profiles.pdf` | Figure 1: method comparisons |
-| `F2_variant_profiles.pdf` | Figure 2: Algorithm 1 variants |
-| `F3_rates.pdf` | Figure 3: criticality and direction norms |
-| `F4_paths.pdf` | Figure 4: the two initial directions |
-| `F5_fronts.pdf` | Figure 5: objective fronts |
-| `T2_success.tex` | Table 3: successful runs |
-| `T3_savings.tex` | Table 4: acceptance and model-solve costs |
-| `T4_initialization.tex` | Table 5: trial-step initialization |
-| `T5_fronts.tex` | Table 6: front measures |
+| `F1_profiles.pdf` | Paper, Figure 1: method comparisons |
+| `F2_variant_profiles.pdf` | Supplementary Material, Figure S1: Algorithm 1 variants |
+| `F3_rates.pdf` | Supplementary Material, Figure S2: criticality and direction norms |
+| `F4_paths.pdf` | Paper, Figure 2: the two initial directions |
+| `F5_fronts.pdf` | Supplementary Material, Figure S3: objective fronts |
+| `T2_success.tex` | Paper, Table 2: successful runs |
+| `T3_savings.tex` | Paper, Table 3: acceptance and model-solve costs |
+| `T4_initialization.tex` | Supplementary Material, Table S2: trial-step initialization |
+| `T5_fronts.tex` | Supplementary Material, Table S3: front measures |
 
-The stored setting keys map to the method labels in the paper's Table 2 as follows. `fixed` means β=1, `spectral` means the safeguarded spectral rule; `n0`–`n3` mean (N0)–(N3). Initializations `G0`, `G1`, `G2` are the standard and two alternative trial-step initializations of Table 5. Trial-step variants append `__G1` or `__G2` to the keys below; Problem 4 SQP-GS keys append `__spd_sqpgs_v1`.
+Table 1 of the paper (test problems) and Table S1 of the Supplementary Material (methods and parameters) are typed in the LaTeX sources and are not code outputs.
+
+The stored setting keys map to the method labels in Table S1 of the Supplementary Material as follows. `fixed` means β=1, `spectral` means the safeguarded spectral rule; `n0`–`n3` mean (N0)–(N3). Initializations `G0`, `G1`, `G2` are the standard and two alternative trial-step initializations of Table S2 of the Supplementary Material. Trial-step variants append `__G1` or `__G2` to the keys below; Problem 4 SQP-GS keys append `__spd_sqpgs_v1`.
 
 | Stored key | Paper label |
 |---|---|

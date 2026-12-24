@@ -1,10 +1,11 @@
-# Tables 3–6 and Figures 1–5, evaluated from stored observations only.
+# Paper Tables 2–3 and Figures 1–2; Supplementary Material Tables S2–S3 and
+# Figures S1–S3, evaluated from stored observations only.
 const PAPER_OUTPUT_FILES=("F1_profiles.pdf","F2_variant_profiles.pdf","F3_rates.pdf",
     "F4_paths.pdf","F5_fronts.pdf","T2_success.tex","T3_savings.tex",
     "T4_initialization.tex","T5_fronts.tex")
 const PAPER_PUBLICATION_METADATA=JSON.parsefile(joinpath(@__DIR__,"..","data","publication","artifacts.json"))
 
-"""Select the complete fixed-(N0) history and the stored C¹ history of Figure 3."""
+"""Select the complete fixed-(N0) history and stored C¹ history for Supplementary Material Figure S2."""
 function paper_rate_curves(traces)
     selected=Dict{String,Any}[]
     main=filter(r->r["block"]=="main" && r["setting"]=="explicit_n0_fixed",traces)
@@ -145,7 +146,7 @@ function write_paper(dbpath;output,front,io=stdout)
     result=Dict("output_hashes"=>Dict(name=>_paper_digest_file(joinpath(output,name)) for name in PAPER_OUTPUT_FILES),
         "source_database_sha256"=>source_sha,"reference_front_sha256"=>front_sha,
         "figures"=>figures,"rates"=>rates)
-    println(io,"Wrote Tables 3–6 and Figures 1–5 to ",output)
+    println(io,"Wrote paper Tables 2–3 and Figures 1–2, Supplementary Material Tables S2–S3 and Figures S1–S3 to ",output)
     for name in PAPER_OUTPUT_FILES
         println(io,result["output_hashes"][name],"  ",name)
     end

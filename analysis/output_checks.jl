@@ -1,7 +1,7 @@
 module OutputChecks
 using SHA, JSON
 
-"""Compare generated artifacts with the paper's recorded SHA-256 checksums."""
+"""Compare generated artifacts with the recorded checksums for the paper and Supplementary Material."""
 function check_outputs(directory, artifacts)
     result=Dict{String,NamedTuple}()
     for (name,metadata) in artifacts
@@ -58,8 +58,8 @@ function main(args=ARGS)
         println(row.matches ? "PASS " : "FAIL ",name," ",something(row.actual,"missing"))
     end
     all(row.matches for row in values(result)) ||
-        error("Generated artifacts differ from the paper; see the checksums above")
-    println("All ",length(result)," artifacts match the paper byte for byte.")
+        error("Generated artifacts differ from the paper or Supplementary Material; see the checksums above")
+    println("All ",length(result)," artifacts match the paper and Supplementary Material byte for byte.")
     result
 end
 end

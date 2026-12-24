@@ -77,13 +77,13 @@ function start_session!(db;metadata=Dict())
 end
 end_session!(db,id)=EB.end_session!(db,id)
 
-"""Commit a terminal result and its Figure 4 path in one transaction."""
+"""Commit a terminal result and its Figure 2 path in one transaction."""
 function store_observation!(db,iid,sid,tid,session,result;diagnostic=false,final_f=nothing,front_seconds=0.,
         final_f_reason="no finite final original-objective vector")
     path=get(result.metrics,:paths,nothing)
     if diagnostic
         path isa AbstractVector && length(path)==result.iterations+1 ||
-            throw(ArgumentError("a Figure 4 path needs the initial point and every accepted iterate"))
+            throw(ArgumentError("a Figure 2 path needs the initial point and every accepted iterate"))
         all(x->length(x)==2 && all(isfinite,x),path) && path[end]==result.x ||
             throw(ArgumentError("invalid two-minimizer path"))
     end
