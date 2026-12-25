@@ -2,10 +2,10 @@ cff-version: 1.2.0
 message: "Please cite the accompanying paper when using this software or its data."
 type: software
 title: ProxGradCMOPHM
-version: 1.0.0-rc.3
+version: 1.0.0
 license: MIT
 repository-code: "https://github.com/mmogib/ProxGradCMOPHM"
-url: "https://github.com/mmogib/ProxGradCMOPHM/releases/tag/v1.0.0-rc.3"
+url: "https://github.com/mmogib/ProxGradCMOPHM/releases/tag/v1.0.0"
 authors:
   - family-names: Uddin
     given-names: M.

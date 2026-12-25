@@ -26,10 +26,10 @@ These shell commands download the four assets over public HTTPS with `curl`; no 
 
 ```sh
 mkdir -p results
-curl -fL -o results/numerics.sqlite https://github.com/mmogib/ProxGradCMOPHM/releases/download/v1.0.0-rc.3/numerics.sqlite
-curl -fL -o results/front.json https://github.com/mmogib/ProxGradCMOPHM/releases/download/v1.0.0-rc.3/front.json
-curl -fL -o results/sd_front.sqlite https://github.com/mmogib/ProxGradCMOPHM/releases/download/v1.0.0-rc.3/sd_front.sqlite
-curl -fL -o results/SHA256SUMS https://github.com/mmogib/ProxGradCMOPHM/releases/download/v1.0.0-rc.3/SHA256SUMS
+curl -fL -o results/numerics.sqlite https://github.com/mmogib/ProxGradCMOPHM/releases/download/v1.0.0/numerics.sqlite
+curl -fL -o results/front.json https://github.com/mmogib/ProxGradCMOPHM/releases/download/v1.0.0/front.json
+curl -fL -o results/sd_front.sqlite https://github.com/mmogib/ProxGradCMOPHM/releases/download/v1.0.0/sd_front.sqlite
+curl -fL -o results/SHA256SUMS https://github.com/mmogib/ProxGradCMOPHM/releases/download/v1.0.0/SHA256SUMS
 julia --threads=1 --project=. scripts/check_assets.jl --directory=results
 mkdir -p results/reference/sd
 cp results/sd_front.sqlite results/reference/sd/sd_front.sqlite
@@ -42,7 +42,7 @@ julia --threads=1 --project=. scripts/check_assets.jl --directory=results
 If you already use the [GitHub CLI](https://cli.github.com/), you can replace the four curl commands with:
 
 ```sh
-gh release download v1.0.0-rc.3 --repo mmogib/ProxGradCMOPHM --dir results --pattern numerics.sqlite --pattern front.json --pattern sd_front.sqlite --pattern SHA256SUMS
+gh release download v1.0.0 --repo mmogib/ProxGradCMOPHM --dir results --pattern numerics.sqlite --pattern front.json --pattern sd_front.sqlite --pattern SHA256SUMS
 ```
 
 The database contains the saved numerical observations. The SD cache contains 3,359 independently checked certificates and 2,806 front points. The reference command verifies and reuses a **copy** of the cache and writes the regenerated front under `results/reference/sd/`. The reporter reads **`results/reference/sd/front.json`**. The downloaded `results/front.json`, database and cache remain untouched, so the final asset checksum check still passes. Reporting reads the database without modifying it. Outputs go to `results/paper`; `check_outputs.jl` compares all nine files with the SHA-256 values for the paper and Supplementary Material in `data/publication/artifacts.json`.

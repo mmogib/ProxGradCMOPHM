@@ -1,6 +1,6 @@
 name = "ProxGradCMOPHM"
 uuid = "f3111f4c-8a5a-432a-b5f9-1ad8fd05e3a7"
-version = "1.0.0-rc.3"
+version = "1.0.0"
 
 [deps]
 # Experiment database
